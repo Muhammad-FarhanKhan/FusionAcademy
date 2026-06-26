@@ -1,0 +1,87 @@
+.app-routing-container {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    background: var(--bg-gradient);
+    overflow-x: hidden;
+}
+
+.theme-toggle-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 56px;
+    height: 56px;
+    z-index: 99999;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), inset 0 2px 4px rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme='light'] .theme-toggle-btn {
+    background: rgba(255, 255, 255, 0.75);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 10px 30px rgba(118, 75, 162, 0.2), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+}
+
+[data-theme='light'] .theme-toggle-btn:hover {
+    transform: scale(1.1) rotate(30deg);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 15px 35px rgba(118, 75, 162, 0.35);
+}
+
+[data-theme='dark'] .theme-toggle-btn {
+    background: rgba(15, 23, 42, 0.6);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+
+[data-theme='dark'] .theme-toggle-btn:hover {
+    transform: scale(1.1) rotate(-20deg);
+    background: rgba(15, 23, 42, 0.85);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    border-color: rgba(139, 92, 246, 0.3);
+}
+
+.theme-toggle-btn:active {
+    transform: scale(0.92);
+}
+
+.theme-icon-wrapper {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sun-icon {
+    width: 100%;
+    height: 100%;
+    stroke: #ff9e00;
+    filter: drop-shadow(0 0 6px #ff6b00);
+    animation: pulseGlow 3s infinite alternate;
+}
+
+.moon-icon {
+    width: 100%;
+    height: 100%;
+    stroke: #cbd5e1;
+    filter: drop-shadow(0 0 8px rgba(147, 197, 253, 0.4));
+}
+
+@keyframes pulseGlow {
+    0% {
+        filter: drop-shadow(0 0 4px #ff6b00);
+    }
+    100% {
+        filter: drop-shadow(0 0 10px #ff007f);
+    }
+}
